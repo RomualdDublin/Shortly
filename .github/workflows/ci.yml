@@ -31,3 +31,13 @@ jobs:
 
       - name: Build and test with Maven
         run: ./mvnw verify
+        
+  docker-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build Docker image
+        run: docker build -t shortly:ci .
