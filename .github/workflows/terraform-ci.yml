@@ -34,3 +34,12 @@ jobs:
       - name: Terraform Validate
         working-directory: infra/modules/network
         run: terraform validate
+
+      - name: Terraform Init Dev
+        working-directory: infra/environments/dev
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: Terraform Validate Dev
+        working-directory: infra/environments/dev
+        run: terraform validate
+
